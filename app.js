@@ -144,17 +144,14 @@ function outline(poly) {
   poly.forEach(p => { x.beginPath(); x.arc(p.x, p.y, 5, 0, 7); x.fill(); });
 }
 
+// ---- Botón para cambiar de efecto (táctil) ----
+document.getElementById('next').onclick = () => { mode = (mode + 1) % MODES.length; };
+
 // ---- Bucle principal ----
-let fourOn = false, lastSwitch = 0;
 function draw() {
   const now = performance.now();
   fpsN++;
   if (now - fpsT > 1000) { fps = fpsN; fpsN = 0; fpsT = now; }
-
-  // 4 dedos extendidos (sin pulgar) cambian al siguiente efecto, una vez por gesto
-  const four = hands.some(h => [[8, 6], [12, 10], [16, 14], [20, 18]].every(([t, p]) => h[t].y < h[p].y));
-  if (four && !fourOn && now - lastSwitch > 1000) { mode = (mode + 1) % MODES.length; lastSwitch = now; }
-  fourOn = four;
 
   if (v.videoWidth) {
     geo = geoFor(c.width, c.height);
