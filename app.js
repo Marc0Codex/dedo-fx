@@ -144,8 +144,9 @@ function outline(poly) {
   poly.forEach(p => { x.beginPath(); x.arc(p.x, p.y, 5, 0, 7); x.fill(); });
 }
 
-// ---- Botón para cambiar de efecto (táctil) ----
-document.getElementById('next').onclick = () => { mode = (mode + 1) % MODES.length; };
+// ---- La línea de arriba también cambia de efecto al tocarla ----
+const hud = document.getElementById('hud');
+hud.onclick = () => { mode = (mode + 1) % MODES.length; };
 
 // ---- Bucle principal ----
 function draw() {
@@ -165,10 +166,8 @@ function draw() {
     if (poly.length >= 3) { applyRegion(poly); outline(poly); }
     else if (poly.length === 2) { x.strokeStyle = '#fff'; x.lineWidth = 3; x.beginPath(); x.moveTo(poly[0].x, poly[0].y); x.lineTo(poly[1].x, poly[1].y); x.stroke(); }
 
-    x.font = '16px monospace';
-    x.fillStyle = '#6f6';
-    x.fillText(`${NAMES[MODES[mode]]} | ${fps} fps | 1-6 / n,b efecto | [ ] tamaño ascii`, 10, 22);
   }
+  hud.textContent = `${NAMES[MODES[mode]]} | ${fps} fps | 1-6 / n,b efecto | [ ] tamaño ascii`;
   hint.style.display = hands.length ? 'none' : 'block';
   requestAnimationFrame(draw);
 }
